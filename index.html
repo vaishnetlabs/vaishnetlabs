@@ -98,6 +98,8 @@
   .live { background: rgba(25,240,240,0.12); color: var(--cyan); }
   .soon { background: rgba(75,75,232,0.2); color: #a3a3ff; }
   .card .foot { margin-top: auto; padding-top: 20px; }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn-row .btn { padding: 11px 15px; font-size: .92rem; white-space: nowrap; }
 
   .split { display: grid; grid-template-columns: 1fr 1fr; gap: 54px; align-items: center; }
   .split p { color: var(--muted); margin-bottom: 16px; }
@@ -391,10 +393,10 @@
     <div class="grid">
       <div class="card">
         <span class="status live">Preview available</span>
-        <h3>Telecom BSS &amp; Billing</h3>
-        <p>How a call becomes a bill: mediation, CDR rating, billing and revenue assurance.</p>
+        <h3>Telecom BSS: Beyond Theory</h3>
+        <p>Real-world billing operations, from tariff design and CDRs to rating, invoicing and revenue assurance.</p>
         <!-- EDIT: replace # with your Exly course link -->
-        <div class="foot"><a href="#" class="btn btn-primary" id="bss-demo">▶ Watch preview</a></div>
+        <div class="foot btn-row"><a href="#" class="btn btn-primary" id="bss-enroll" target="_blank" rel="noopener">Enroll now</a><a href="#" class="btn btn-ghost" id="bss-demo">▶ Watch preview</a></div>
       </div>
       <div class="card">
         <span class="status soon">Coming soon</span>
@@ -479,11 +481,19 @@
     function open(e) { e.preventDefault(); modal.classList.add('show'); }
     function close() { modal.classList.remove('show'); }
     document.querySelectorAll('.btn, .card, .step, .pillbar span, .signin, a[href^="mailto:"]').forEach(function (el) {
-      if (el.id !== 'prep-close' && el.id !== 'bss-demo' && !el.contains(document.getElementById('bss-demo'))) el.addEventListener('click', open);
+      if (el.id !== 'prep-close' && el.id !== 'bss-demo' && el.id !== 'bss-enroll' && !el.contains(document.getElementById('bss-demo'))) el.addEventListener('click', open);
     });
     document.getElementById('prep-close').addEventListener('click', close);
     modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  })();
+
+  // Course enrolment link. EDIT: paste your TagMango course link between the quotes.
+  var TAGMANGO_URL = "https://tagmango.app/0a6fafe500";
+  (function () {
+    var b = document.getElementById('bss-enroll');
+    if (TAGMANGO_URL) { b.href = TAGMANGO_URL; }
+    else { b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); document.getElementById('prep').classList.add('show'); }); }
   })();
 
   // Course preview video. EDIT: put your YouTube video ID between the quotes.
