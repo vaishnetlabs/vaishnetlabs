@@ -165,27 +165,44 @@
   @media (prefers-reduced-motion: reduce) { .spin, .beat { animation: none; } .beat { stroke-dashoffset: 0; } }
 
   /* Promo bar */
-  .promo { position: relative; z-index: 11; overflow: hidden; border-bottom: 1px solid rgba(25,240,240,.35);
-    background: linear-gradient(90deg, #0b1a33, #13235a 45%, #0b1a33); }
+  .promo { position: relative; z-index: 11; overflow: hidden; animation: drop .6s ease-out;
+    background: linear-gradient(90deg, #0d3b66, #2a2fb8, #6a2fd8, #0e7c9e, #0d3b66); background-size: 300% 100%;
+    animation: drop .6s ease-out, flow-bg 10s linear infinite;
+    box-shadow: 0 4px 24px rgba(25,240,240,.25), inset 0 -2px 0 rgba(25,240,240,.7); }
+  @keyframes drop { from { transform: translateY(-100%); } to { transform: none; } }
+  @keyframes flow-bg { from { background-position: 0% 0; } to { background-position: 300% 0; } }
   .promo::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(100deg, transparent 30%, rgba(25,240,240,.18) 50%, transparent 70%); background-size: 250% 100%;
-    animation: shine 3.5s linear infinite; }
+    background: linear-gradient(100deg, transparent 35%, rgba(255,255,255,.22) 50%, transparent 65%); background-size: 250% 100%;
+    animation: shine 3s linear infinite; }
   @keyframes shine { from { background-position: 150% 0; } to { background-position: -100% 0; } }
-  .promo-in { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 9px 44px 9px 20px; display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; font-size: .9rem; }
-  .promo-new { font: 700 .7rem "Inter", sans-serif; letter-spacing: .1em; color: #04121a; background: var(--cyan); padding: 3px 8px; border-radius: 5px; animation: pulse 1.6s ease-in-out infinite; }
-  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(25,240,240,.6); } 50% { box-shadow: 0 0 0 6px rgba(25,240,240,0); } }
-  .promo-txt { color: var(--text); }
-  .promo-txt b { color: #fff; }
-  .promo-long { color: var(--muted); }
-  .promo-btn { font-weight: 600; font-size: .84rem; padding: 6px 14px; border-radius: 8px; background: var(--cyan); color: #04121a; white-space: nowrap; }
-  .promo-btn.ghost { background: transparent; color: var(--cyan); border: 1px solid rgba(25,240,240,.55); }
-  .promo-btn:hover { filter: brightness(1.1); }
-  .promo-x { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: 0; color: var(--muted); font-size: 1rem; cursor: pointer; padding: 6px; }
-  .promo-x:hover { color: var(--cyan); }
-  @media (max-width: 800px) { .promo-long { display: none; } .promo-in { gap: 8px; padding: 8px 36px 8px 12px; font-size: .82rem; } .promo-btn { padding: 5px 10px; font-size: .78rem; } }
+  .promo-in { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 14px 52px 14px 20px; display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; }
+  .promo-new { font: 800 .78rem "Inter", sans-serif; letter-spacing: .08em; color: #04121a; background: #fff; padding: 5px 11px; border-radius: 999px; animation: pulse 1.6s ease-in-out infinite; white-space: nowrap; }
+  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(255,255,255,.7); } 50% { box-shadow: 0 0 0 8px rgba(255,255,255,0); } }
+  .promo-txt { display: flex; flex-direction: column; line-height: 1.25; }
+  .promo-txt b { font-family: "Exo 2", sans-serif; font-size: 1.22rem; color: #fff; letter-spacing: .01em; text-shadow: 0 0 18px rgba(25,240,240,.55); }
+  .promo-long { color: #d6e6ff; font-size: .86rem; }
+  .promo-free { font-weight: 700; font-size: .8rem; color: #19f0f0; border: 1.5px dashed rgba(25,240,240,.8); padding: 4px 10px; border-radius: 8px; white-space: nowrap; background: rgba(4,18,26,.35); }
+  .promo-acts { display: flex; gap: 10px; }
+  .promo-btn { font-weight: 700; font-size: .95rem; padding: 10px 20px; border-radius: 10px; background: #19f0f0; color: #04121a; white-space: nowrap; transition: transform .15s;
+    box-shadow: 0 0 0 0 rgba(25,240,240,.7); animation: glowbtn 2s ease-in-out infinite; }
+  .promo-btn.ghost { background: rgba(4,18,26,.35); color: #fff; border: 1.5px solid rgba(255,255,255,.7); animation: none; box-shadow: none; }
+  @keyframes glowbtn { 0%,100% { box-shadow: 0 0 0 0 rgba(25,240,240,.7); } 50% { box-shadow: 0 0 22px 4px rgba(25,240,240,.55); } }
+  .promo-btn:hover { transform: translateY(-2px); }
+  .promo-x { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); background: rgba(4,18,26,.35); border: 0; color: #fff; font-size: .95rem; cursor: pointer; width: 30px; height: 30px; border-radius: 50%; }
+  .promo-x:hover { background: rgba(4,18,26,.6); }
   .pt-short { display: none; }
-  @media (max-width: 520px) { .pt-full { display: none; } .pt-short { display: inline; } .promo-new { padding: 2px 6px; } }
-  @media (prefers-reduced-motion: reduce) { .promo::after, .promo-new { animation: none; } }
+  @media (max-width: 900px) { .promo-long { display: none; } }
+  @media (max-width: 640px) {
+    .promo-in { gap: 8px 10px; padding: 12px 40px 12px 12px; }
+    .promo-new { font-size: .66rem; padding: 3px 8px; }
+    .promo-txt b { font-size: 1rem; }
+    .promo-free { font-size: .7rem; padding: 2px 7px; }
+    .promo-acts { width: 100%; justify-content: center; }
+    .promo-btn { font-size: .86rem; padding: 8px 16px; }
+    .promo-x { right: 8px; top: 18px; transform: none; width: 26px; height: 26px; }
+  }
+  @media (max-width: 380px) { .pt-full { display: none; } .pt-short { display: inline; } }
+  @media (prefers-reduced-motion: reduce) { .promo, .promo::after, .promo-new, .promo-btn { animation: none; } }
   /* Popup */
   .modal { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; padding: 20px;
     background: rgba(3,6,14,0.75); backdrop-filter: blur(6px); }
@@ -201,6 +218,13 @@
   .video-box h3 { font-size: 1.2rem; margin: 0 30px 16px; }
   .video-box p { margin: 16px 0 0; font-size: .95rem; }
   .vid-frame { position: relative; padding-top: 56.25%; border-radius: 12px; overflow: hidden; background: #000; border: 1px solid var(--line); }
+  .vid-list { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; justify-content: center; }
+  .vid-list button { font: 500 .86rem "Inter", sans-serif; color: var(--text); background: var(--bg-2); border: 1px solid var(--line); border-radius: 9px; padding: 8px 12px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+  .vid-list button span { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: .72rem; font-weight: 700; background: var(--line); color: var(--muted); }
+  .vid-list button:hover { border-color: rgba(25,240,240,.5); }
+  .vid-list button.on { border-color: var(--cyan); color: #fff; }
+  .vid-list button.on span { background: var(--cyan); color: #04121a; }
+  .video-box p a { color: var(--cyan); font-weight: 600; }
   .vid-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .modal-box .vid-x { position: absolute; top: 14px; right: 16px; background: none; color: var(--muted); font-size: 1.2rem; }
   .modal-box .vid-x:hover { color: var(--cyan); }
@@ -242,10 +266,12 @@
 <!-- PROMO BAR: temporary course announcement. It hides itself after PROMO_UNTIL (see script at the bottom). -->
 <div class="promo" id="promo" hidden>
   <div class="promo-in">
-    <span class="promo-new">NEW</span>
-    <span class="promo-txt"><b class="pt-full">Telecom BSS: Beyond Theory</b><b class="pt-short">BSS course</b><span class="promo-long">: real-world billing operations, now enrolling</span></span>
-    <a href="#" class="promo-btn ghost" id="promo-preview">▶ Preview</a>
-    <a href="#" class="promo-btn" id="promo-enroll" target="_blank" rel="noopener">Enroll now</a>
+    <span class="promo-new">🎓 NEW COURSE</span>
+    <span class="promo-txt"><b class="pt-full">Telecom BSS: Beyond Theory</b><b class="pt-short">Telecom BSS Course</b><span class="promo-long">Learn real-world billing operations</span></span>
+    <span class="promo-acts">
+      <a href="#" class="promo-btn ghost" id="promo-preview">▶ Preview</a>
+      <a href="#" class="promo-btn" id="promo-enroll" target="_blank" rel="noopener">Enroll now →</a>
+    </span>
     <button class="promo-x" id="promo-x" aria-label="Close announcement">✕</button>
   </div>
 </div>
@@ -494,7 +520,8 @@
     <button class="vid-x" id="vid-close" aria-label="Close">✕</button>
     <h3 id="vid-title">Telecom BSS &amp; Billing: course preview</h3>
     <div class="vid-frame"><iframe id="vid-frame" title="Course preview video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
-    <p>The full course is launching soon. Thank you for your interest!</p>
+    <div class="vid-list" id="vid-list"></div>
+    <p>Enjoyed the preview? <a href="#" id="vid-enroll" target="_blank" rel="noopener">Enroll in the full course →</a></p>
   </div>
 </div>
 
@@ -545,18 +572,39 @@
     });
   })();
 
-  // Course preview video. EDIT: put your YouTube video ID between the quotes.
-  // For https://youtu.be/AbC123xyz the ID is AbC123xyz
-  var YOUTUBE_ID = "Vz0S1rpeLsU";
+  // Course preview videos. EDIT: add up to 4 YouTube videos.
+  // For https://youtu.be/AbC123xyz the id is AbC123xyz. Entries with an empty id are not shown.
+  var PREVIEWS = [
+    { id: "Vz0S1rpeLsU", title: "Course introduction" },
+    { id: "", title: "Preview lesson 2" },
+    { id: "", title: "Preview lesson 3" },
+    { id: "", title: "Preview lesson 4" }
+  ];
   (function () {
+    var list = PREVIEWS.filter(function (p) { return p.id; });
     var m = document.getElementById('vid'), f = document.getElementById('vid-frame');
+    var box = document.getElementById('vid-list'), ttl = document.getElementById('vid-title');
     var prep = document.getElementById('prep');
+    var en = document.getElementById('vid-enroll');
+    if (TAGMANGO_URL) en.href = TAGMANGO_URL; else en.parentNode.style.display = 'none';
+    function play(i) {
+      f.src = 'https://www.youtube-nocookie.com/embed/' + list[i].id + '?autoplay=1&rel=0&modestbranding=1&cc_load_policy=0';
+      ttl.textContent = 'Telecom BSS: Beyond Theory · ' + list[i].title;
+      Array.prototype.forEach.call(box.children, function (b, j) { b.classList.toggle('on', j === i); });
+    }
+    if (list.length > 1) {
+      list.forEach(function (p, i) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.innerHTML = '<span>' + (i + 1) + '</span>' + p.title.replace(/</g, '&lt;');
+        b.addEventListener('click', function () { play(i); });
+        box.appendChild(b);
+      });
+    } else box.style.display = 'none';
     function close() { m.classList.remove('show'); f.src = ''; }
     function openVideo(e) {
       e.preventDefault(); e.stopPropagation();
-      if (!YOUTUBE_ID) { prep.classList.add('show'); return; }
-      f.src = 'https://www.youtube-nocookie.com/embed/' + YOUTUBE_ID + '?autoplay=1&rel=0&modestbranding=1&cc_load_policy=0';
-      m.classList.add('show');
+      if (!list.length) { prep.classList.add('show'); return; }
+      m.classList.add('show'); play(0);
     }
     document.getElementById('bss-demo').addEventListener('click', openVideo);
     document.getElementById('promo-preview').addEventListener('click', openVideo);
