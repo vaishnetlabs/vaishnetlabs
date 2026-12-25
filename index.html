@@ -245,6 +245,10 @@
   .vid-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .modal-box .vid-x { position: absolute; top: 14px; right: 16px; background: none; color: var(--muted); font-size: 1.2rem; }
   .modal-box .vid-x:hover { color: var(--cyan); }
+  .en-acts { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .en-acts .btn { cursor: pointer; font: 600 .95rem "Inter", sans-serif; }
+  .modal-box .en-acts .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+  .modal-box .en-acts .btn-ghost:hover { border-color: var(--cyan); }
   .card, .step { cursor: pointer; }
 
   @media (max-width: 800px) {
@@ -547,6 +551,18 @@
   </div>
 </div>
 
+<div class="modal" id="enroll-note" role="dialog" aria-modal="true" aria-labelledby="en-title">
+  <div class="modal-box">
+    <div class="big">🎓</div>
+    <h3 id="en-title">Thank you for your interest!</h3>
+    <p>The course is being uploaded right now, and some lessons may take a little while to appear. Every lesson will be available in your account as soon as it's uploaded, and you won't miss anything.</p>
+    <div class="en-acts">
+      <a href="#" class="btn btn-primary" id="en-go" target="_blank" rel="noopener">Continue to enrol →</a>
+      <button class="btn btn-ghost" id="en-later" type="button">Maybe later</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal" id="prep" role="dialog" aria-modal="true" aria-labelledby="prep-title">
   <div class="modal-box">
     <div class="big">✨</div>
@@ -592,6 +608,27 @@
     document.getElementById('promo-x').addEventListener('click', function () {
       bar.hidden = true; try { sessionStorage.setItem('vnl-promo-closed', '1'); } catch (e) {}
     });
+  })();
+
+  // Notice shown before going to TagMango. EDIT: set to false once all lessons are uploaded.
+  var COURSE_UPLOADING = true;
+  (function () {
+    var m = document.getElementById('enroll-note'), go = document.getElementById('en-go');
+    go.href = TAGMANGO_URL || '#';
+    function close() { m.classList.remove('show'); }
+    ['bss-enroll', 'promo-enroll', 'vid-enroll'].forEach(function (id) {
+      var el = document.getElementById(id); if (!el) return;
+      el.addEventListener('click', function (e) {
+        if (!COURSE_UPLOADING || !TAGMANGO_URL) return;
+        e.preventDefault(); e.stopPropagation();
+        var v = document.getElementById('vid'); if (v.classList.contains('show')) { v.classList.remove('show'); document.getElementById('vid-frame').src = ''; }
+        m.classList.add('show');
+      });
+    });
+    go.addEventListener('click', close);
+    document.getElementById('en-later').addEventListener('click', close);
+    m.addEventListener('click', function (e) { if (e.target === m) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   })();
 
   // Course preview videos. EDIT: add up to 4 YouTube videos.
